@@ -45,7 +45,7 @@ class CentralSystem:
             self.__reservations[new.id] = new
             return new 
         else: 
-            raise ValueError 
+            raise ValueError("The Reservation was not added to the system. Please try again") 
 
     def collectedStatus(self, aReservation: Reservation) -> None:
         """ Changes the status of a Reservation to collected
