@@ -58,7 +58,7 @@ class Pokemon:
 
     @price.setter
     def price (self, value: float) -> None: 
-        if not self.belowZero:
+        if not self.belowZero(value):
             raise ValueError
         self.__price = round(value, 2)
 
