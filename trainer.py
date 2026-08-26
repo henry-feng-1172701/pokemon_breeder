@@ -36,9 +36,10 @@ class Trainer:
     def name (self, name: str) -> None: 
         if not name: 
             raise ValueError
-        # if not 2 > len(name) > 40: 
-        #     raise ValueError
-        self.__name = name 
+        if not re.match(r"^[a-zA-Z\s]+$", name):
+            raise ValueError
+        name = re.sub(r"\s+", "-", name) 
+        self.__name = name.strip().lower() 
 
     @email.setter
     def email (self, email:str) -> None:
@@ -46,7 +47,7 @@ class Trainer:
             raise ValueError 
         if not re.match(r"^[^\s@]+@[^\s@]+\.[^\s@]+$", email):
             raise ValueError
-        self.__email = email 
+        self.__email = email.strip().lower() 
 
     @phone.setter
     def phone(self, phone: str) -> None: 
@@ -54,7 +55,15 @@ class Trainer:
             raise ValueError
         if not phone.isdigit(): 
             raise ValueError
-        self.__phone = phone  
+        self.__phone = phone.strip()  
+
+    def __str__(self): 
+        return(
+            f"\nTrainer ID: {self.id}"
+            f"\nName: {self.name}"
+            f"\nEmail: {self.email}"
+            f"\nPhone: {self.phone}"
+        )
                     
 
     

@@ -4,10 +4,15 @@ from trainer import Trainer
 
 class Reservation: 
     autoId = 10000
+    CHANGE_RESERVATION_STATUS = "pending"
+    INTIAL_RESERVATION_STATUS = "pending" 
+    RESERVATION_CANCELLED = 'cancelled'
+    RESERVATION_COLLECTED = "collected"
+
     def __init__(self, trainer: Trainer, pokemon: Pokemon, qty): 
         self.__id = Reservation.autoId
         Reservation.autoId += 1 
-        self.__status = "pending"
+        self.__status = Reservation.INTIAL_RESERVATION_STATUS
         self.__date = datetime.now().strftime("%d-%m-%Y")
         self.__trainer = trainer 
         self.__pokemon = pokemon 

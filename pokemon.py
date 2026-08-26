@@ -1,3 +1,5 @@
+import re 
+
 class Pokemon: 
 
     autoId = 1000
@@ -33,9 +35,11 @@ class Pokemon:
 
     @name.setter
     def name(self, name:str) -> None: 
-        # if not self.isStr(name):
-        #     raise ValueError
-        self.__name = name  
+        if not name: 
+            raise ValueError
+        if not re.match(r"^[a-zA-Z]+$", name):
+            raise ValueError
+        self.__name = name.strip().lower()  
 
     @qty.setter
     def qty(self, value: int) -> None:
@@ -51,16 +55,13 @@ class Pokemon:
 
     @species.setter
     def species(self, value: str) -> None: 
-        if not Pokemon.isStr(value):
+        if not value: 
             raise ValueError
-        self.__species = value 
+        if not re.match(r"^[a-zA-Z\s]+$", value):
+            raise ValueError
+        value = re.sub(r"\s+", "-", value)
+        self.__species = value.strip().lower() 
 
-    def isStr (value: str) -> bool:
-        if not value:
-            return False
-        if value == "":
-            return False 
-        return True 
 
     def belowZero (value: int|float) -> bool: 
         if not value:
@@ -77,5 +78,14 @@ class Pokemon:
 
     def addQty(self, qty): 
         self.qty += qty 
+
+    def __str__(self): 
+        return(
+            f"\nPokemon ID: {self.id}"
+            f"\nName: {self.name}"
+            f"\nSpecies: {self.species}"
+            f"\nQuantity: {self.qty}"
+            f"\nPrice: ${self.price}"
+        )
 
     
