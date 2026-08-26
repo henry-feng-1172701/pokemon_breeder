@@ -1,10 +1,19 @@
 import re 
 
-class Pokemon: 
+class Pokemon:
+    """ Repersents an individual Pokemon for reservation at the centre""" 
 
     autoId = 1000
 
-    def __init__(self, name: str, qty: int, species: str, price: float ): 
+    def __init__(self, name: str, qty: int, species: str, price: float ):
+        """ Initialises a new Pokemon. 
+
+            Args: 
+                name (str): The name of the pokemon 
+                qty (int): The quantity of the pokemon 
+                species (str): The species of pokemon 
+                prince (float): The price of the pokemon 
+        """ 
         self.__id = Pokemon.autoId 
         Pokemon.autoId += 1 
         self.name = name 
@@ -63,23 +72,46 @@ class Pokemon:
         self.__species = value.strip().lower() 
 
 
-    def belowZero (value: int|float) -> bool: 
+    def belowZero (value: int|float) -> bool:
+        """Check to see if the value is below zero
+
+            Args: 
+                value (int or float): The amount being checked 
+        """ 
         if not value:
             return False
         if value < 0:
             return False 
         return True 
 
-    def isAvailable(self, qty): 
+    def isAvailable(self, qty) -> bool:
+        """Checks to see if the quantity of Pokemon wanted is available.
+
+            Args: 
+                qty (int): The amount of pokemon wanted 
+
+            Returns 
+                True or False depending if there are available pokemon 
+        """ 
         return self.__qty >= qty 
 
-    def reduceQty(self, qty): 
+    def reduceQty(self, qty) -> None:
+        """ Reduces the quantity of a Pokoemon 
+
+            Args: 
+                qty (int): The amount that the Pokemon are being reduced by
+        """ 
         self.qty -= qty 
 
-    def addQty(self, qty): 
+    def addQty(self, qty) -> None:
+        """ Adds to the quantity of a Pokemon 
+
+            Args: 
+                qty (int): The qunatity of Pokemon your are adding 
+        """ 
         self.qty += qty 
 
-    def __str__(self): 
+    def __str__(self) -> str: 
         return(
             f"\nPokemon ID: {self.id}"
             f"\nName: {self.name}"
